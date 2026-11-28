@@ -4,6 +4,7 @@ dist/
 .vite/
 coverage/
 *.log
+*.zip
 
 # 本地验收产物
 web/.cache/
@@ -11,11 +12,11 @@ web/shots/
 web/install.log
 
 # 私有素材：构建时由 CI 从 Arithmetica-Assets 注入，不进入公开仓库
-web/public/assets/fresh/
-web/public/assets/icons/
+/web/public/assets/fresh/
+/web/public/assets/icons/
 
-# 原始素材与素材处理工具（含本地绝对路径，且属于私有财产）
-Assets/
+# 原始素材与素材处理工具（含本地绝对路径，且属于私有财产；只忽略仓库根目录）
+/Assets/
 web/scripts/import-assets.py
 
 # 个人文档（设计草稿、偏好与规则约定等，不公开）
