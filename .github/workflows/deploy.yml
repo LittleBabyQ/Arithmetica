@@ -62,9 +62,17 @@ jobs:
         working-directory: web
         run: pnpm exec vite build
 
+      - name: Ensure Pages project exists
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx -y wrangler@3 pages project create arithmetica --production-branch main \
+            || echo "项目已存在或创建失败，继续尝试部署"
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy web/dist --project-name arithmetica --branch main
+          command: pages deploy web/dist --project-name arithmetica --branch main --commit-dirty=true
