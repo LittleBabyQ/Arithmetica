@@ -1,0 +1,64 @@
+# 数术 ARITHMETICA · 许可与版权声明
+
+**Copyright © 2026 BabyQ（LittleBabyQ）. All rights reserved.**
+
+本文件同时以中文与英文书写；如有歧义，以中文为准。
+
+---
+
+## 一、允许你做的事
+
+在**不用于商业目的**的前提下，你可以：
+
+1. **阅读、学习、研究**本项目的源代码；
+2. 在个人项目、课堂、博客、视频中**引用少量代码片段**并讨论；
+3. **Fork 并在本地运行**，用于个人学习与试验；
+4. 基于本项目**写出你自己的实现**（学习借鉴思路），但需遵守下条署名要求。
+
+## 二、署名要求（引用即须注明）
+
+凡引用、转载、改编本项目的代码、规则设计、文案或截图，**必须保留版权声明并注明出处**，建议格式：
+
+> 来源：数术 ARITHMETICA · BabyQ
+> https://github.com/LittleBabyQ/Arithmetica
+
+不得删除、隐藏或改写代码与文档中的版权、许可与署名信息。
+
+## 三、禁止的事（未经书面许可）
+
+1. 将本项目或其任何实质性部分用于**商业用途**；
+2. 出售、出租、转授权，或以本项目为基础制作**付费产品、付费服务、付费内容**；
+3. **打包、改名、换皮后作为自己的作品发布**（包括但不限于应用商店、游戏平台、网站、公众号、小程序）；
+4. 将本项目集成进商业产品、商业课程或带广告变现的产品；
+5. 使用本项目的**素材**（见 `ASSETS.md`）用于任何商业或再分发用途；
+6. 移除或修改版权、许可、署名提示。
+
+## 四、素材另行声明
+
+本项目中的图片、音频、品牌标识、界面设计与文案**不随源代码一并授权**，全部权利保留。详见 `ASSETS.md`。
+
+即使源代码在本许可下允许你学习参考，**素材也不得被复制、再分发或使用**。
+
+## 五、公开可见 ≠ 开源商用授权
+
+源代码公开可见，是为了透明、学习与非商业参考。**公开可见不构成任何商业使用许可**，也不构成 OSI 认可的开源许可。
+
+## 六、无担保
+
+本项目按"现状"提供，不附带任何明示或暗示的担保。因使用本项目产生的任何损失，版权持有人不承担责任。
+
+## 七、商业授权
+
+如需商业使用、上架发行、二次分发或其他授权，请联系版权持有人取得**书面许可**。
+
+---
+
+## English Summary
+
+Copyright © 2026 BabyQ. All rights reserved.
+
+You may read, study, fork and run this project **for personal, non-commercial purposes only**, provided that you **keep this notice and credit the original author**:
+
+> Based on "数术 ARITHMETICA" by BabyQ — https://github.com/LittleBabyQ/Arithmetica
+
+You may **not** use this project or any substantial part of it commercially, sell or sublicense it, repackage or rebrand it for distribution, publish modified versions on any store or marketplace, or use its **assets** (images, audio, branding, UI design, text) in any way. Public visibility does not grant commercial rights. The project is provided "as is", without warranty of any kind. For commercial licensing, contact the copyright holder for written permission.

@@ -1,0 +1,27 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+
+# 本地验收产物
+web/.cache/
+web/shots/
+web/install.log
+
+# 私有素材：构建时由 CI 从 Arithmetica-Assets 注入，不进入公开仓库
+web/public/assets/fresh/
+web/public/assets/icons/
+
+# 原始素材与素材处理工具（含本地绝对路径，且属于私有财产）
+Assets/
+web/scripts/import-assets.py
+
+# 个人文档（设计草稿、偏好与规则约定等，不公开）
+ideas/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

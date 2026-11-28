@@ -1,0 +1,418 @@
+/* ============================================================
+   主题 A · 清新淡雅（Fresh Manuscript）
+   纸白底 + 墨绿线 + 鼠尾草/陶土点缀；阴影是"纸叠纸"的柔和投影。
+   只覆盖变量与少量表面，不改布局与逻辑。
+   ============================================================ */
+
+[data-theme='fresh'] {
+  --bg: #efe9db;
+  --bg-deep: #e5ddcb;
+  --panel: #fbf7ec;
+  --panel-soft: #f4eee0;
+  --text: #2e4a45;
+  --text-dim: #556b64;
+  --card-face: #fffdf7;
+  --card-text: #223c37;
+  --ink: #223c37;
+  --ink-soft: #7d8f88;
+  --accent: #6f9496;
+  --accent-dim: #4f7375;
+  --error: #b4564f;
+  --ok: #4f7f5f;
+  --line: rgba(46, 74, 69, 0.22);
+  --line-soft: rgba(46, 74, 69, 0.12);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(46, 74, 69, 0.1),
+    0 10px 22px rgba(46, 74, 69, 0.1);
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 28px rgba(46, 74, 69, 0.1);
+}
+
+[data-theme='fresh'] body {
+  background-color: var(--bg);
+  background-image: var(--img-bg-table),
+    radial-gradient(1100px 620px at 50% -8%, rgba(111, 148, 150, 0.16), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(46, 74, 69, 0.022) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #f7f2e6 0%, #efe9db 58%, #e7e0cf 100%);
+  color: var(--text);
+}
+
+[data-theme='fresh'] body::before {
+  background: radial-gradient(125% 95% at 50% -10%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 34%, rgba(46, 74, 69, 0.1) 100%);
+}
+
+[data-theme='fresh'] body::after {
+  opacity: 0.03;
+}
+
+/* ---------- 顶栏 ---------- */
+
+[data-theme='fresh'] .brand {
+  color: var(--text);
+}
+
+[data-theme='fresh'] .brand .latin {
+  color: var(--accent-dim);
+}
+
+[data-theme='fresh'] .chip {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--line);
+  color: var(--text-dim);
+}
+
+[data-theme='fresh'] .chip b {
+  color: var(--accent-dim);
+}
+
+[data-theme='fresh'] .tbtn {
+  border-color: var(--line);
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme='fresh'] .tbtn:hover {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--accent-dim);
+}
+
+/* ---------- 面板与卡片 ---------- */
+
+[data-theme='fresh'] .panel {
+  background-image: var(--img-bg-paper),
+    linear-gradient(180deg, #fffdf7 0%, #f8f2e4 100%);
+  border-color: var(--line);
+  box-shadow: var(--shadow-panel);
+}
+
+[data-theme='fresh'] .panel::before,
+[data-theme='fresh'] .panel::after {
+  border-color: rgba(46, 74, 69, 0.3);
+}
+
+[data-theme='fresh'] .theorem-slot {
+  background: linear-gradient(180deg, #ffffff, #f6f0e2);
+  border-color: var(--line);
+}
+
+[data-theme='fresh'] .theorem-slot .tname {
+  color: var(--text);
+}
+
+[data-theme='fresh'] .theorem-slot.empty {
+  color: var(--ink-soft);
+}
+
+[data-theme='fresh'] .card {
+  border-color: rgba(46, 74, 69, 0.26);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme='fresh'] .card .value,
+[data-theme='fresh'] .card .corner {
+  color: var(--card-text);
+}
+
+[data-theme='fresh'] .card.selected {
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 2px var(--accent), 0 14px 24px rgba(46, 74, 69, 0.16);
+}
+
+[data-theme='fresh'] .seq-chip {
+  background: var(--card-face);
+  color: var(--card-text);
+  box-shadow: 0 1px 2px rgba(46, 74, 69, 0.14);
+}
+
+[data-theme='fresh'] .tutorial-card {
+  background: var(--card-face);
+  color: var(--card-text);
+  border-color: rgba(46, 74, 69, 0.22);
+}
+
+/* ---------- 预览区 ---------- */
+
+[data-theme='fresh'] .preview {
+  background: rgba(46, 74, 69, 0.045);
+  border-color: var(--line-soft);
+}
+
+[data-theme='fresh'] .match {
+  color: var(--accent-dim);
+  border-color: var(--accent);
+  background: rgba(111, 148, 150, 0.1);
+}
+
+[data-theme='fresh'] .match.primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: #f8f4e8;
+}
+
+[data-theme='fresh'] .match.muted {
+  color: var(--ink-soft);
+  border-color: var(--line-soft);
+}
+
+[data-theme='fresh'] .formula .score {
+  color: var(--accent-dim);
+}
+
+[data-theme='fresh'] .scoreline .now {
+  text-shadow: none;
+}
+
+[data-theme='fresh'] .bar {
+  background: rgba(46, 74, 69, 0.12);
+}
+
+/* ---------- 按钮 ---------- */
+
+[data-theme='fresh'] .btn {
+  background: linear-gradient(180deg, #ffffff, #f4eedf);
+  border-color: rgba(46, 74, 69, 0.26);
+  color: var(--text);
+}
+
+[data-theme='fresh'] .btn:hover:not(:disabled) {
+  background: #fffdf7;
+  border-color: var(--accent-dim);
+}
+
+[data-theme='fresh'] .btn.primary {
+  background: linear-gradient(180deg, #3f6159, #2e4a45);
+  border-color: #24403a;
+  color: #f8f4e8;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 2px 0 rgba(0, 0, 0, 0.18),
+    0 8px 18px rgba(46, 74, 69, 0.16);
+}
+
+[data-theme='fresh'] .btn.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #476b63, #35534c);
+}
+
+[data-theme='fresh'] .btn.ghost {
+  background: transparent;
+}
+
+/* ---------- 商店 ---------- */
+
+[data-theme='fresh'] .offer {
+  background: linear-gradient(180deg, #ffffff, #f8f2e5);
+  border-color: var(--line-soft);
+}
+
+[data-theme='fresh'] .offer .text {
+  color: var(--text-dim);
+}
+
+[data-theme='fresh'] .offer .price {
+  color: var(--accent-dim);
+}
+
+[data-theme='fresh'] .tag {
+  color: var(--ink-soft);
+  border-color: var(--line-soft);
+}
+
+/* ---------- 弹窗 / 遮罩 ---------- */
+
+[data-theme='fresh'] .overlay {
+  background: rgba(46, 64, 58, 0.42);
+}
+
+[data-theme='fresh'] .sheet {
+  background: linear-gradient(180deg, #fffdf7, #f7f1e3);
+  border-color: var(--line);
+  box-shadow: 0 30px 60px rgba(46, 74, 69, 0.22);
+}
+
+[data-theme='fresh'] .sheet h2 {
+  color: var(--text);
+}
+
+[data-theme='fresh'] .sheet h3 {
+  color: var(--accent-dim);
+}
+
+[data-theme='fresh'] .sheet p,
+[data-theme='fresh'] .sheet .row {
+  color: var(--text-dim);
+}
+
+[data-theme='fresh'] .sheet .row b,
+[data-theme='fresh'] .sheet-actions .btn b {
+  color: var(--accent-dim);
+}
+
+[data-theme='fresh'] .close-x {
+  color: var(--ink-soft);
+}
+
+[data-theme='fresh'] .tab {
+  border-color: var(--line-soft);
+  color: var(--text-dim);
+}
+
+[data-theme='fresh'] .tab.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #f8f4e8;
+}
+
+[data-theme='fresh'] .codex-item,
+[data-theme='fresh'] .stat,
+[data-theme='fresh'] .deck-cell {
+  background: rgba(46, 74, 69, 0.05);
+  border-color: var(--line-soft);
+}
+
+[data-theme='fresh'] .codex-item .cond,
+[data-theme='fresh'] .stat .k {
+  color: var(--text-dim);
+}
+
+[data-theme='fresh'] .codex-item .base,
+[data-theme='fresh'] .stat .v,
+[data-theme='fresh'] .deck-cell .n {
+  color: var(--accent-dim);
+}
+
+[data-theme='fresh'] .digit-pick {
+  border-color: var(--line-soft);
+  color: var(--text);
+}
+
+[data-theme='fresh'] .digit-pick.picked {
+  background: var(--text);
+  border-color: var(--text);
+  color: #f8f4e8;
+}
+
+/* ---------- 提示条 / 计分动画 ---------- */
+
+[data-theme='fresh'] .toast {
+  background: #fffdf7;
+  border-color: var(--line);
+  color: var(--text);
+  box-shadow: 0 10px 26px rgba(46, 74, 69, 0.18);
+}
+
+[data-theme='fresh'] .toast.error {
+  border-color: rgba(180, 86, 79, 0.5);
+  color: #8e3b36;
+}
+
+[data-theme='fresh'] .score-fx {
+  background: rgba(46, 64, 58, 0.32);
+}
+
+[data-theme='fresh'] .score-fx .box {
+  background: linear-gradient(180deg, #fffdf7, #f7f1e3);
+  border-color: var(--accent-dim);
+  box-shadow: 0 24px 50px rgba(46, 74, 69, 0.22);
+}
+
+[data-theme='fresh'] .score-fx .fx-row {
+  color: var(--text-dim);
+}
+
+[data-theme='fresh'] .score-fx .fx-row b,
+[data-theme='fresh'] .score-fx .fx-total b {
+  color: var(--accent-dim);
+}
+
+/* ---------- 结算 ---------- */
+
+[data-theme='fresh'] .end-card {
+  background-image: var(--img-bg-paper),
+    linear-gradient(180deg, #fffdf7, #f7f1e3);
+  border-color: var(--line);
+}
+
+[data-theme='fresh'] .end-card h1 {
+  color: var(--text);
+}
+
+[data-theme='fresh'] .verdict {
+  color: var(--accent-dim);
+}
+
+/* ---------- 标题页 ---------- */
+
+[data-theme='fresh'] .title-plate {
+  border-color: rgba(46, 74, 69, 0.22);
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(111, 148, 150, 0.12), transparent 60%),
+    rgba(255, 253, 246, 0.86);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 22px 50px rgba(46, 74, 69, 0.16);
+}
+
+[data-theme='fresh'] .title-plate::before,
+[data-theme='fresh'] .title-plate::after {
+  border-color: rgba(46, 74, 69, 0.4);
+}
+
+[data-theme='fresh'] .title-plate .fallback {
+  color: var(--text);
+  text-shadow: none;
+}
+
+[data-theme='fresh'] .title-plate .title-tag {
+  color: var(--text-dim);
+  text-shadow: none;
+}
+
+[data-theme='fresh'] .title-canvas {
+  opacity: 0.55;
+}
+
+/* ---------- 悖论 ---------- */
+
+[data-theme='fresh'] .boss-banner {
+  border-color: rgba(180, 86, 79, 0.45);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(180, 86, 79, 0.12), transparent 60%),
+    rgba(255, 250, 246, 0.9);
+}
+
+[data-theme='fresh'] .boss-name {
+  color: var(--text);
+}
+
+[data-theme='fresh'] .boss-concept {
+  color: var(--text-dim);
+}
+
+[data-theme='fresh'] .chip.boss-chip {
+  border-color: rgba(180, 86, 79, 0.45);
+  color: #8e3b36;
+  background: rgba(180, 86, 79, 0.1);
+}
+
+[data-theme='fresh'] .next-boss {
+  color: #8e3b36;
+}
+
+[data-theme='fresh'] .next-label {
+  color: var(--text);
+}
+
+/* ---------- 移动端底部操作条 ---------- */
+
+@media (max-width: 700px) {
+  [data-theme='fresh'] .actions {
+    background: linear-gradient(180deg, rgba(239, 233, 219, 0), rgba(239, 233, 219, 0.96) 34%);
+  }
+}
+
+/* 浅色底上减弱扫描线，漩涡更清楚一点 */
+[data-theme='fresh'] body {
+  background-image: var(--img-bg-table),
+    radial-gradient(1100px 620px at 50% -8%, rgba(111, 148, 150, 0.16), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(46, 74, 69, 0.012) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #f7f2e6 0%, #efe9db 58%, #e7e0cf 100%);
+}
+
+[data-theme='fresh'] .title-canvas {
+  opacity: 0.85;
+}

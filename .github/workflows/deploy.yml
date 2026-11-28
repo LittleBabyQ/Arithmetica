@@ -1,0 +1,70 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 正式素材放在私有仓库，构建时注入（公开仓库不含任何素材）
+      - name: Inject private assets
+        env:
+          ASSETS_TOKEN: ${{ secrets.ASSETS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ASSETS_TOKEN:-}" ]; then
+            echo "缺少 ASSETS_TOKEN secret，构建将使用程序化占位素材"
+            exit 0
+          fi
+          git clone --depth 1 "https://x-access-token:${ASSETS_TOKEN}@github.com/LittleBabyQ/Arithmetica-Assets.git" /tmp/arithmetica-assets
+          mkdir -p web/public/assets
+          rm -rf web/public/assets/fresh web/public/assets/icons
+          cp -r /tmp/arithmetica-assets/fresh web/public/assets/fresh
+          cp -r /tmp/arithmetica-assets/icons web/public/assets/icons
+          du -sh web/public/assets/fresh web/public/assets/icons
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: web
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck & test
+        working-directory: web
+        run: |
+          pnpm exec tsc --noEmit
+          pnpm exec vitest run
+
+      - name: Build
+        working-directory: web
+        run: pnpm exec vite build
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy web/dist --project-name arithmetica --branch main

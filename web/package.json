@@ -1,0 +1,25 @@
+{
+  "name": "arithmetica-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "数术 ARITHMETICA — 网页版",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "fixtures": "vitest run tests/fixtures.test.ts",
+    "visual": "npm run fixtures && node scripts/prepare-visual.mjs",
+    "simulate": "vitest run tests/simulation.test.ts",
+    "e2e:flow": "node scripts/e2e.mjs flow http://localhost:4173/",
+    "shots": "node scripts/e2e.mjs shot game-desktop \"http://localhost:4173/__harness.html?fixture=game\" 1280 900 0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
